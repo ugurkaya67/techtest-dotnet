@@ -1,0 +1,12 @@
+@model TechTest.Models.TaskItem
+
+<h1>Supprimer</h1>
+
+<p>Confirmer la suppression de <strong>@Model.Title</strong> ?</p>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit">Supprimer</button>
+</form>
+
+<a asp-action="Index">Annuler</a>

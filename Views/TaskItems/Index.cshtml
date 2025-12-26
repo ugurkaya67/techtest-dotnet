@@ -1,0 +1,37 @@
+@model IEnumerable<TechTest.Models.TaskItem>
+
+@{
+    ViewData["Title"] = "Tâches";
+}
+
+<h1>Tâches</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Créer une tâche</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Titre</th>
+            <th>Fait</th>
+            <th>Créée le</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model)
+{
+        <tr>
+            <td>@item.Title</td>
+            <td>@(item.IsDone ? "Oui" : "Non")</td>
+            <td>@item.CreatedAt</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@item.Id">Détails</a> |
+                <a asp-action="Edit" asp-route-id="@item.Id">Modifier</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Supprimer</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

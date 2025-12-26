@@ -1,0 +1,10 @@
+@model TechTest.Models.TaskItem
+
+<h1>Détails</h1>
+
+<p><strong>Titre :</strong> @Model.Title</p>
+<p><strong>Fait :</strong> @(Model.IsDone ? "Oui" : "Non")</p>
+<p><strong>Créée le :</strong> @Model.CreatedAt</p>
+
+<a asp-action="Edit" asp-route-id="@Model.Id">Modifier</a> |
+<a asp-action="Index">Retour</a>

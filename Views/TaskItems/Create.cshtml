@@ -1,0 +1,23 @@
+@model TechTest.Models.TaskItem
+
+@{
+    ViewData["Title"] = "Créer";
+}
+
+<h1>Créer une tâche</h1>
+
+<form asp-action="Create" method="post">
+    <div>
+        <label asp-for="Title"></label>
+        <input asp-for="Title" />
+    </div>
+
+    <div>
+        <label asp-for="IsDone"></label>
+        <input asp-for="IsDone" />
+    </div>
+
+    <button type="submit">Créer</button>
+</form>
+
+<a asp-action="Index">Retour</a>

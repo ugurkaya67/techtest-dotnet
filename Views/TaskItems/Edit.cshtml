@@ -1,0 +1,22 @@
+@model TechTest.Models.TaskItem
+
+<h1>Modifier</h1>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="CreatedAt" />
+
+    <div>
+        <label asp-for="Title"></label>
+        <input asp-for="Title" />
+    </div>
+
+    <div>
+        <label asp-for="IsDone"></label>
+        <input asp-for="IsDone" />
+    </div>
+
+    <button type="submit">Enregistrer</button>
+</form>
+
+<a asp-action="Index">Retour</a>
